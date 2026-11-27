@@ -6,34 +6,33 @@ Live at: [https://xcat-3.github.io](https://xcat-3.github.io)
 
 ## Features
 
-- **Phantoms tab** — Title page with authors, affiliations and links (paper, code, phantom requests); abstract; video overview; an interactive 3D anatomy viewer with sex / race / BMI / age filtering over 2,500+ computational phantoms derived from real CT scans; a phantom-diversity figure; and a copyable BibTeX entry.
-- **4D Motion tab** — Respiratory motion explorer. Pick one of five chest phantom cases (`XCAT3_Chest_00001`–`00005`) and one of nine breathing patterns (quiet resting, normal tidal, chest dominant, diaphragm dominant, deep full, maximum effort, and the pathological shallow restricted, restrictive and COPD-like patterns). Three precomputed animated views (full anatomy, pulmonary vessels, rib cage) update together; click a view to open it full size.
+- **Phantoms tab** — Title page with authors, affiliations and links (paper, code, phantom requests); abstract; an interactive 3D anatomy viewer with sex / race / BMI / age filtering over 2,500+ computational phantoms derived from CT scans; a phantom-diversity figure; and a copyable BibTeX entry.
+- **Respiratory Motion tab (`/#motion`)** — 4D respiratory motion showcase featuring:
+  - **Anatomical Motion**: synchronized 3D surface renders across complete anatomy, ribcage & costal cartilage, pulmonary airways & vessels, and musculature (with a `Solid` / `Inside–Outside` diaphragm & chest-wall toggle).
+  - **Dynamic 4D CT**: side-by-side 3D anatomy and dynamic thoracic 4D CT on a single anonymized example (`XCAT3-033`).
+  - **100 Breathing Digital Twins (`XCAT3-001`–`XCAT3-100`)**: 50 female and 50 male phantoms spanning ages 13–85 yr, heights 1.49–1.93 m, and BMI 17.6–41.8 kg/m², rendered at relative physical scale from 3D surface segmentations, plus an interactive **Population Distribution** (`Height × BMI`) explorer.
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | The page: markup and the small motion-explorer / copy-button script. |
-| `static/css/xcat.css` | Page theme (design tokens at the top: colours, type, widths). |
-| `webapp.html`, `assets/` | The bundled 3D viewer, embedded as an iframe. `assets/` is build output; do not edit by hand. |
-| `static/css/webapp-theme.css` | Restyles the viewer's controls to match the page without touching the bundle. |
-| `static/phantoms/`, `static/draco/` | Phantom meshes (`.glb`), their index (`database.json`) and the Draco decoder. |
-| `gifs/<case>/<pattern>/` | `full_anatomy_animation.gif`, `pulmonary_tubes_animation.gif`, `ribs_animation.gif` for each case and pattern. |
+| `index.html` | Main project page (`Phantoms` and `Respiratory Motion` tabs). |
+| `static/css/xcat.css` | Editorial academic stylesheet and design tokens. |
+| `static/js/motion-wall.js` | Living Wall controller, viewport-virtualized video synchronizer, and anthropometry plot. |
+| `static/motion/` | Anonymized 100-twin 3D segmentation WebMs, posters, cohort metadata (`cohort.json`), and single thoracoabdominal 4D CT warp demo. |
+| `webapp.html`, `assets/` | Bundled interactive 3D phantom viewer embedded as an iframe. |
+| `static/phantoms/`, `static/draco/` | Static 3D phantom `.glb` meshes, `database.json`, and Draco decoder. |
 | `static/svg/` | Phantom-diversity figure. |
 
 ## Run locally
 
-The viewer loads assets with absolute paths, so serve the repository root:
+The viewer loads assets from the repository root:
 
+```bash
+python3 -m http.server 8105
 ```
-python3 -m http.server 8000
-```
 
-Then open <http://localhost:8000/> (the motion tab is at `/#motion`).
-
-## Design
-
-Editorial academic styling: off-white page, charcoal text, a single navy accent, Source Serif 4 for headings and Inter for text and controls. No framework or build step; the page is plain HTML and CSS.
+Then open <http://localhost:8105/> (or <http://localhost:8105/#motion> for the Respiratory Motion tab).
 
 ## Paper
 

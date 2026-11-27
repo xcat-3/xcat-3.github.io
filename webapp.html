@@ -33,9 +33,9 @@
 				}
 			}
 		</style>
-		<script type="module" crossorigin src="/assets/index-b8abbb2a.js"></script>
-		<link rel="stylesheet" href="/assets/index-76958e83.css">
-		<link rel="stylesheet" href="/static/css/webapp-theme.css">
+		<script type="module" crossorigin src="/assets/index-b8abbb2a.js?v=14"></script>
+		<link rel="stylesheet" href="/assets/index-76958e83.css?v=14">
+		<link rel="stylesheet" href="/static/css/webapp-theme.css?v=14">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 	</head>
@@ -85,7 +85,7 @@
 
 					<button type="submit">Retrieve</button>
 				</form>
-				<div class="details" id="details" style="display: none !important;" >
+				<div class="details" id="details" style="display: none;">
 					<span id="no-of-phantoms" hidden> No. of phantoms found: <span id="number-of-models"> </span></span>
 					<div class="buttons">
 						<button id="next-model" hidden>Next</button>
@@ -145,6 +145,41 @@
 			</section>
 
 		</section>
-		
+		<script>
+			(function () {
+				const form = document.getElementById("form");
+				if (!form) return;
+
+				function firstValidOption(sel) {
+					for (let i = 0; i < sel.options.length; i++) {
+						if (sel.options[i].hasAttribute("value") && sel.options[i].value) {
+							return sel.options[i].value;
+						}
+					}
+					return null;
+				}
+
+				// Capture-phase submit guard: if user clicks Retrieve before picking all 4 dropdowns,
+				// fill any unchosen dropdowns with the first valid available option so Retrieve always works.
+				form.addEventListener(
+					"submit",
+					() => {
+						for (const name of ["sex", "race", "bmi", "age"]) {
+							const sel = form.elements[name];
+							if (!sel) continue;
+							const curOpt = sel.options[sel.selectedIndex];
+							if (!curOpt || !curOpt.hasAttribute("value")) {
+								const v = firstValidOption(sel);
+								if (v) {
+									sel.value = v;
+									sel.dispatchEvent(new Event("change", { bubbles: true }));
+								}
+							}
+						}
+					},
+					true
+				);
+			})();
+		</script>
 	</body>
 </html>
