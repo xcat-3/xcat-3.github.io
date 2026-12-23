@@ -45,36 +45,7 @@ a:hover { color: var(--accent-ink); }
 .wrap-wide { max-width: calc(var(--page-wide) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- top bar ---------- */
-.topnav {
-  position: sticky; top: 0; z-index: 50;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
-}
-.topnav .wrap { display: flex; align-items: stretch; justify-content: space-between; }
-.topnav-brand {
-  font: 700 1.25rem/1 var(--serif);
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  padding: 20px 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-.topnav-tabs { display: flex; gap: clamp(18px, 3vw, 36px); }
-.tab-btn {
-  background: none; border: 0; border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  font: 500 0.9375rem/1 var(--sans);
-  color: var(--ink-3);
-  padding: 0 2px;
-  cursor: pointer;
-  transition: color .15s, border-color .15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-.tab-section { display: none; }
-.tab-section.active { display: block; }
 
 /* ---------- title page ---------- */
 .masthead { padding: clamp(40px, 7vw, 84px) 0 clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--rule); }
