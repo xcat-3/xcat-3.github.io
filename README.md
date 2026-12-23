@@ -18,8 +18,6 @@ Live at: [https://xcat-3.github.io](https://xcat-3.github.io)
 | --- | --- |
 | `index.html` | Main project page (`Phantoms` and `Respiratory Motion` tabs). |
 | `static/css/xcat.css` | Editorial academic stylesheet and design tokens. |
-| `static/js/motion-wall.js` | Living Wall controller, viewport-virtualized video synchronizer, and anthropometry plot. |
-| `static/motion/` | Anonymized 100-twin 3D segmentation WebMs, posters, cohort metadata (`cohort.json`), and single thoracoabdominal 4D CT warp demo. |
 | `webapp.html`, `assets/` | Bundled interactive 3D phantom viewer embedded as an iframe. |
 | `static/phantoms/`, `static/draco/` | Static 3D phantom `.glb` meshes, `database.json`, and Draco decoder. |
 | `static/svg/` | Phantom-diversity figure. |
